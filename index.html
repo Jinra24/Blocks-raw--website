@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BLOCKS RAW</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Main menu (home screen) stays here as a modal element below - header removed -->
+<div class="game-frame">
+<!-- Menu bar -->
+<div class="menu-bar">
+  <button id="menu-toggle" aria-haspopup="true" aria-expanded="false">Menu ▾</button>
+  <div id="menu-dropdown" class="menu-dropdown hidden" role="menu">
+    <button id="menu-resume" role="menuitem">Resume</button>
+    <button id="menu-replay" role="menuitem">Replay</button>
+		<button id="menu-quit" role="menuitem">Quit</button>
+    <div class="menu-row">
+      <label for="sfx-range">Sound:</label>
+      <input id="sfx-range" type="range" min="0" max="100" value="100" />
+      <span id="sfx-value">100%</span>
+    </div>
+  </div>
+</div>
+
+<div class="left-panel">
+	<div class="info-label">SCORE</div>
+	<div class="info-box" id="score-box">
+		<div id="score">0</div>
+	</div>
+	<div id="canvas-size" class="size-label">200x400</div>
+
+	<div class="info-label">LEVEL</div>
+	<div class="info-box" id="level-box">
+		<div id="level">1</div>
+	</div>
+</div>
+
+
+<canvas id="game-canvas" width="200" height="400"></canvas>
+
+
+<div class="right-panel">
+<div class="hold-label">HOLD</div>
+<canvas id="hold-canvas" width="80" height="80"></canvas>
+<button id="hold-release-btn">RELEASE</button>
+<div id="hold-uses" class="hold-uses">Uses: 3</div>
+<div class="next-label">NEXT</div>
+<canvas id="next-canvas" width="80" height="80"></canvas>
+<button id="restart-btn">RESTART</button>
+<button id="pause-btn">PAUSE</button>
+</div>
+</div>
+
+<!-- Game Over Modal -->
+<div id="game-over-modal" class="modal hidden">
+	<div class="modal-content">
+		<h1>GAME OVER</h1>
+		<div class="modal-stats">
+			<div class="stat-row">
+				<span class="stat-label">Score:</span>
+				<span id="final-score" class="stat-value">0</span>
+			</div>
+			<div class="stat-row">
+				<span class="stat-label">Level:</span>
+				<span id="final-level" class="stat-value">1</span>
+			</div>
+			<div class="stat-row">
+				<span class="stat-label">High Score:</span>
+				<span id="final-highscore" class="stat-value">0</span>
+			</div>
+		</div>
+		<div id="new-high" class="new-high hidden">NEW HIGH!</div>
+		<button id="retry-btn" class="retry-btn">RETRY</button>
+	</div>
+</div>
+
+<!-- Top-out message -->
+<div id="topout-msg" class="topout hidden">TOP OUT</div>
+
+<!-- Main Menu Modal -->
+<div id="main-menu" class="modal show">
+	<div class="modal-content main-menu-content">
+		<h1>BLOCKS RAW</h1>
+		<div class="menu-description">
+			<p>Stack blocks, clear lines, and beat your high score!</p>
+			<p style="font-size:13px; margin-top:8px; opacity:0.8;">
+				Use arrow keys to move, Up to rotate, Space to hard drop,<br>
+				C or Shift to hold, Esc for menu, P to pause.
+			</p>
+		</div>
+		<div class="menu-sound-section">
+			<label for="main-sfx-range">Sound Effects:</label>
+			<input id="main-sfx-range" type="range" min="0" max="100" value="100" />
+			<span id="main-sfx-value">100%</span>
+		</div>
+		<button id="play-btn" class="play-btn">PLAY</button>
+		<button id="exit-btn" class="exit-btn">EXIT</button>
+	</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
